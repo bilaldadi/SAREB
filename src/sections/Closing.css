@@ -1,0 +1,22 @@
+.closing {
+  padding-block: 0 var(--section);
+}
+.closing .wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px 72px;
+  align-items: end;
+  padding-top: clamp(72px, 8vw, 120px);
+  border-top: 1px solid var(--line);
+}
+.closing h2 {
+  font-size: clamp(46px, 6.400vw, 98px);
+}
+.closing .btn {
+  margin-top: 28px;
+}
+@media (max-width: 734px) {
+  .closing .wrap {
+    grid-template-columns: 1fr;
+  }
+}

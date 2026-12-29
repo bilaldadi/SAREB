@@ -1,0 +1,114 @@
+.art-screens {
+  align-self: end;
+  width: calc(100% + 40px);
+  margin-inline: -20px;
+}
+.art-screens .sheet {
+  fill: var(--card);
+  stroke: var(--ink);
+  stroke-width: 1.4;
+}
+.art-screens .soft-fill {
+  fill: var(--ink);
+  opacity: 0.13;
+}
+.art-screens .solid {
+  fill: var(--ink);
+}
+
+.art-approvals {
+  align-self: center;
+}
+.art-approvals li {
+  position: relative;
+  display: grid;
+  grid-template-columns: 30px 1fr;
+  gap: 16px;
+  padding-bottom: 26px;
+  line-height: 1.4;
+}
+.art-approvals li:last-child {
+  padding-bottom: 0;
+}
+.art-approvals li:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  inset-block: 30px 0;
+  inset-inline-start: 14.200px;
+  width: 1.600px;
+  background: var(--ink);
+}
+.art-approvals svg {
+  width: 30px;
+}
+.art-approvals b {
+  display: block;
+  font-weight: 600;
+}
+.art-approvals small {
+  font-size: var(--t-small);
+  color: var(--ink-2);
+}
+
+.art-code {
+  align-self: end;
+  padding-bottom: 34px;
+  font: 14.500px/1.75 var(--mono);
+  color: #b7c9b4;
+}
+.art-code b {
+  font-weight: 600;
+  color: #fff;
+}
+.art-code i {
+  font-style: normal;
+  color: #f3d79a;
+}
+
+.art-log {
+  align-self: end;
+  padding-bottom: 22px;
+}
+.art-log li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-block: 15px;
+  border-top: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
+}
+.art-log li span:last-child {
+  color: var(--ink-2);
+}
+.art-log .live {
+  font-weight: 650;
+  font-size: 1.5em;
+}
+.art-log .live span:last-child {
+  color: var(--ink);
+}
+
+.art-construction {
+  justify-self: center;
+  align-self: start;
+  width: 118%;
+  margin-top: 26px;
+  overflow: visible;
+}
+.art-construction .outline {
+  fill: var(--tint);
+  stroke: var(--ink);
+  stroke-width: 0.9;
+}
+.art-construction line {
+  stroke: var(--ink-2);
+  stroke-width: 0.5;
+}
+.art-construction circle {
+  fill: var(--card);
+  stroke: var(--ink-2);
+  stroke-width: 0.7;
+}
+.art-construction rect {
+  fill: var(--sun);
+}

@@ -1,0 +1,46 @@
+.segmented {
+  position: relative;
+  display: inline-grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--tint);
+}
+.segmented-thumb {
+  position: absolute;
+  inset-block: 4px;
+  inset-inline-start: 4px;
+  width: calc((100% - 8px) / var(--count));
+  border-radius: 999px;
+  background: var(--btn);
+  transform: translateX(calc(var(--at) * 100% * var(--dir)));
+  transition: transform 0.5s var(--ease);
+}
+.segmented label {
+  position: relative;
+  cursor: pointer;
+}
+.segmented input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
+}
+.segmented label span {
+  display: block;
+  padding: 11px 28px;
+  text-align: center;
+  font-weight: 500;
+  border-radius: 999px;
+  color: var(--ink);
+  transition: color 0.3s;
+}
+.segmented input:checked + span {
+  color: var(--btn-ink);
+}
+.segmented input:focus-visible + span {
+  outline: 2px solid var(--focus);
+  outline-offset: 5px;
+}

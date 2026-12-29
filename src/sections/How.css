@@ -1,0 +1,201 @@
+.how {
+  position: relative;
+  padding-block: var(--section);
+}
+.how-probe {
+  position: absolute;
+  top: 0;
+  width: 0;
+  height: 100vh;
+  height: 100svh;
+  visibility: hidden;
+}
+/* Pinned: one window tall, plus a stretch of scrolling for each of the four stages. */
+.how.is-pinned {
+  height: calc(100vh + 4 * 68vh);
+  height: calc(100svh + 4 * 68vh);
+  padding-block: 0;
+  scroll-margin-top: calc(-1 * var(--nav-h));
+}
+.is-pinned .how-pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  padding-top: var(--nav-h);
+  display: flex;
+  align-items: center;
+  overflow: clip;
+}
+.how h2 {
+  font-size: min(var(--t-h2), 8.4vh);
+}
+.how-arc {
+  width: 100%;
+  margin-top: min(40px, 3vh);
+  overflow: visible;
+}
+.how-arc .arc {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1.5;
+}
+.how-arc .arc-done {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  stroke-dashoffset: var(--sun-left);
+  transition: stroke-dashoffset 1.1s var(--ease);
+}
+.how-arc .sun {
+  transform: rotate(var(--sun-angle));
+  transform-origin: 500px 1128px;
+  transition: transform 1.1s var(--ease);
+}
+/* While pinned the scroll itself moves the sun; an extra delay would feel loose. */
+.is-pinned :is(.sun, .arc-done) {
+  transition: none;
+}
+.how-arc .sun circle {
+  fill: var(--sun);
+  stroke: var(--page);
+  stroke-width: 8;
+}
+.how-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+.how-tabs button {
+  padding-block: 14px;
+  font-size: var(--t-h3);
+  font-weight: var(--w-head);
+  letter-spacing: var(--track);
+  color: color-mix(in srgb, var(--ink-2) 82%, var(--page));
+  border-radius: 12px;
+  transition: color 0.3s;
+}
+.how-tabs button:hover {
+  color: var(--ink-2);
+}
+.how-tabs button[aria-selected='true'] {
+  color: var(--ink);
+}
+.how-panels {
+  display: grid;
+  margin-top: min(44px, 3vh);
+}
+.how-panels > div {
+  grid-area: 1 / 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px 72px;
+  padding-top: min(44px, 4.4vh);
+  border-top: 1px solid var(--line);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.25s,
+    visibility 0s 0.25s;
+}
+.how-panels > .is-on {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.5s ease 0.2s;
+}
+.how-panels h3 {
+  font-size: clamp(30px, 3.200vw, 48px);
+}
+.how-panels p {
+  font-size: var(--t-lead);
+}
+.how-out {
+  margin-top: 22px;
+}
+.how-out .soft {
+  display: block;
+  font-size: var(--t-small);
+}
+@media (max-width: 734px) {
+  .how-tabs button {
+    font-size: 21px;
+  }
+  :root:dir(ltr) .how-tabs button {
+    font-size: 17px;
+  }
+  .how h2 {
+    font-size: min(var(--t-h2), 34px);
+  }
+  .how-arc {
+    margin-top: 22px;
+  }
+  .how-panels {
+    margin-top: 6px;
+  }
+  .how-panels > div {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding-top: 22px;
+    align-content: start;
+  }
+  .how-panels h3 {
+    font-size: 27px;
+  }
+  .how-panels p {
+    font-size: var(--t-body);
+  }
+  .how-out {
+    margin-top: 14px;
+  }
+  .how-arc .sun circle {
+    r: 26px;
+  }
+}
+
+/* Short laptop windows: the title takes one line so the whole day still fits on screen. */
+@media (min-width: 735px) and (max-height: 760px) {
+  .how h2 {
+    font-size: min(var(--t-h2), 6.4vh);
+  }
+  .how .second-line {
+    display: inline;
+  }
+  .how-arc {
+    margin-top: 14px;
+  }
+  .how-tabs button {
+    padding-block: 8px;
+  }
+  .how-panels {
+    margin-top: 10px;
+  }
+  .how-panels > div {
+    padding-top: 22px;
+  }
+  .how-panels h3 {
+    font-size: 32px;
+  }
+  .how-out {
+    margin-top: 12px;
+  }
+}
+@media (max-width: 734px) and (max-height: 600px) {
+  .how h2 {
+    font-size: 28px;
+  }
+  .how-arc {
+    margin-top: 10px;
+  }
+  .how-tabs button {
+    padding-block: 8px;
+  }
+  .how-panels h3 {
+    font-size: 23px;
+  }
+  .how-panels > div {
+    gap: 8px;
+    padding-top: 16px;
+  }
+  .how-out {
+    margin-top: 8px;
+  }
+}

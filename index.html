@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="description" content="سارب للتقنية شركة برمجيات تصمّم وتبني الأنظمة والتطبيقات للشركات والأفراد، بخبرة في التقنية المالية." />
+    <title>سارب للتقنية</title>
+    <script>
+      // Set language and theme before first paint so nothing flashes.
+      (function () {
+        var d = document.documentElement;
+        if (/^\/en(\/|$)/.test(location.pathname)) { d.lang = 'en'; d.dir = 'ltr'; }
+        var t = null;
+        try { t = localStorage.getItem('sareb-theme'); } catch (e) {}
+        if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        d.dataset.theme = t;
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
