@@ -1,4 +1,4 @@
-# SAREB Technology website
+# SAREB Technology website Tamplate
 
 React, TypeScript and Vite. Arabic is the main language (`/`, `/services`); English lives under `/en`.
 
